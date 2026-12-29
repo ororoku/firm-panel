@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from firm_panel.panel import build_panel, summarize_panel
+from firm_panel.panel import build_panel, load_deflator, summarize_panel
 
 
 @pytest.fixture
@@ -53,6 +53,19 @@ def test_missing_deflator_affects_levels_but_not_ratios(firms, patents, ppi):
     assert pd.isna(panel.loc["US2", "real_revenue"])
     assert panel.loc["US1", "rd_intensity"] == pytest.approx(0.1)
     assert panel.loc["US2", "rd_intensity"] == pytest.approx(0.1)
+
+
+def test_gdp_deflator_covers_every_industry(firms, patents, ppi):
+    gdp = pd.DataFrame({"year": [2017], "value": [1.25]})
+    by_ppi = build_panel(firms, patents, ppi, 2017, 2018)
+    by_gdp = build_panel(firms, patents, gdp, 2017, 2018)
+    assert by_gdp["real_revenue"].tolist() == [80, 80]
+    assert by_gdp["rd_intensity"].tolist() == by_ppi["rd_intensity"].tolist()
+
+
+def test_unknown_deflator_source_is_rejected(tmp_path):
+    with pytest.raises(ValueError, match="unknown deflator_source"):
+        load_deflator(tmp_path, "gpd")
 
 
 def test_summary_counts_missing_real_revenue(firms, patents, ppi):
