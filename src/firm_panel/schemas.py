@@ -31,3 +31,11 @@ class PPISchema(pa.DataFrameModel):
     class Config:
         strict = True
         unique = ["naics4", "year"]
+
+
+class GDPDeflatorSchema(pa.DataFrameModel):
+    year: int = pa.Field(unique=True)
+    value: float = pa.Field(gt=0)  # 2017 = 1
+
+    class Config:
+        strict = True

@@ -2,10 +2,20 @@ from pathlib import Path
 
 import pandas as pd
 
+from firm_panel.schemas import GDPDeflatorSchema, PPISchema
+
 
 def load_table(path: Path, schema) -> pd.DataFrame:
     table = pd.read_csv(path, dtype={"naics4": str})
     return schema.validate(table, lazy=True)
+
+
+def load_deflator(data_dir: Path, source: str) -> pd.DataFrame:
+    if source == "ppi":
+        return load_table(data_dir / "ppi.csv", PPISchema)
+    if source == "gdp":
+        return load_table(data_dir / "gdp_deflator.csv", GDPDeflatorSchema)
+    raise ValueError(f"unknown deflator_source: {source}")
 
 
 def summarize_patents(patents: pd.DataFrame) -> pd.DataFrame:
@@ -16,9 +26,9 @@ def summarize_patents(patents: pd.DataFrame) -> pd.DataFrame:
 
 
 def add_real_revenue(panel: pd.DataFrame, deflator: pd.DataFrame) -> pd.DataFrame:
-    panel = panel.merge(
-        deflator, on=["naics4", "year"], how="left", validate="many_to_one"
-    )
+    # PPI varies by industry and year, the GDP deflator only by year
+    keys = ["naics4", "year"] if "naics4" in deflator else ["year"]
+    panel = panel.merge(deflator, on=keys, how="left", validate="many_to_one")
     panel["real_revenue"] = panel["revenue"] / panel["value"]
     return panel.drop(columns="value")
 

@@ -16,6 +16,7 @@ poetry install
 poetry run python main.py                                # default conditions
 poetry run python main.py period=early group_by=year     # change conditions
 poetry run python main.py -m group_by=paper_flg,year     # run several conditions
+poetry run python main.py deflator_source=gdp            # use the GDP deflator
 poetry run pytest                                        # run tests
 ```
 
