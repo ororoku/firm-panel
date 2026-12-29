@@ -1,0 +1,6 @@
+defaults:
+  - period: full
+  - _self_
+
+data_dir: data/sample
+group_by: paper_flg  # paper_flg or year

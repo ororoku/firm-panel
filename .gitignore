@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+
+# secrets
+.env
+
+# results can be regenerated
+outputs/
+multirun/
+
+# real data stay outside Git; only the fictional sample is tracked
+data/*
+!data/sample/
