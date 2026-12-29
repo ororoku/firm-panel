@@ -3,7 +3,7 @@ name = "firm-panel"
 version = "0.1.0"
 description = "Sample project: a reproducible firm-year panel analysis with fictional data"
 authors = [
-    {name = "ororoku", email = "oroku@takachiho.ac.jp"}
+    {name = "Masahiro Oroku", email = "oroku@takachiho.ac.jp"}
 ]
 license = "MIT"
 readme = "README.md"
